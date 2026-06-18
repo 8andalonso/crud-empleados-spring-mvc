@@ -6,57 +6,62 @@
 <title>Insert title here</title>
 </head>
 <body>
-	<h1>
-		 FORMULARIO DE ALTA Y MODIFICACION DE EMPLEADOS
-	</h1>
+	<h1>FORMULARIO DE ALTA Y MODIFICACION DE EMPLEADOS</h1>
 	<fieldset>
-        <legend>Formulario de Empleado</legend>
-        <form th:action="@{/empleados/guardar}" th:object="${empleado}" method="post">
-            <input type="hidden" th:field="*{id}" />
-            <div>
-                <label for="nombre">Nombre:</label>
-                <input type="text" th:field="*{nombre}" id="nombre" required />
-            </div>
-            <div>
-                <label for="primerApellido">Primer Apellido:</label>
-                <input type="text" th:field="*{primerApellido}" id="primerApellido" required />
-            </div>
-            <div>
-                <label for="segundoApellido">Segundo Apellido:</label>
-                <input type="text" th:field="*{segundoApellido}" id="segundoApellido" required />
-            </div>
-            <div>
-                <label for="genero">Género:</label>
-                <select th:field="*{genero}" id="genero" required>
-                    <option value="">Seleccione...</option>
-                    <option value="M">Masculino</option>
-                    <option value="F">Femenino</option>
-                </select>
-            </div>
-            <div>
-                <label for="salario">Salario:</label>
-                <input type="number" th:field="*{salario}" id="salario" required />
-            </div>
-           
-        
-       
-       <div>
-        <label for="salario">Salario:</label>
-        </div>
-        <div> <label for="fechaAlta">Fecha de Alta:</label>
-        </div>
-        <div><label for="numerosTelefono">Números de Teléfono:</label> </div>
-        <div><label for="departamento">Departamento:</label> 
-        <select id="departamento" name="departamento">
-            <option ></option>
-            <option th:each="dpto:${deportamento}"th:value="$(dpto.nombre)"></option>
-            </select>
-        </div>
-         <div>
-                <button type="submit">Guardar</button>
-            </div>
-        </form>
-        </fieldset>
+		<legend>Formulario de Empleado</legend>
+		<form th:action="@{/empleados/guardar}" th:object="${empleado}"
+			method="post">
+			<input type="hidden" th:field="*{id}" />
+			<div>
+				<label for="nombre">Nombre:</label> <input type="text"
+					th:field="*{nombre}" id="nombre" required />
+			</div>
+			<div>
+				<label for="primerApellido">Primer Apellido:</label> <input
+					type="text" th:field="*{primerApellido}" id="primerApellido"
+					required />
+			</div>
+			<div>
+				<label for="segundoApellido">Segundo Apellido:</label> <input
+					type="text" th:field="*{segundoApellido}" id="segundoApellido"
+					required />
+			</div>
+			<div>
+				<label for="genero">Género:</label> <select th:field="*{genero}"
+					id="genero" required>
+					<option value="">Seleccione...</option>
+					<option value="M">Masculino</option>
+					<option value="F">Femenino</option>
+				</select>
+			</div>
+			<div>
+				<label for="salario">Salario:</label> <input type="number"
+					th:field="*{salario}" id="salario" required />
+			</div>
+
+
+
+			<div>
+				<label for="salario">Salario:</label>
+			</div>
+			<div>
+				<label for="fechaAlta">Fecha de Alta:</label>
+			</div>
+			<div>
+				<label for="numerosTelefono">Números de Teléfono:</label>
+			</div>
+			<div>
+				<label for="departamento">Departamento:</label> <select
+					id="departamento" name="departamento">
+					<option></option>
+					<option th:each="dpto:${deportamento}" th:value="$(dpto.nombre)"></option>
+				</select>
+			</div>
+			<div>
+				<button type="submit" value="Alta/modificacion">Guardar</button>
+			</div>
+		</form>
+	</fieldset>
 
 </body>
 </html>
