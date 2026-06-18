@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1 style="text-align: center; color: blue; font-size: 50px;">
+		LISTADO DE EMPLEADOS</h1>
+		
+		<div>
+			<a th:href="@{/empleados/alta}"> Alta Empleado</a>
+		</div>
+	<table border="1" style="width: 100%; text-align: center; font-size: 20px;">
+		<thead>
+			<tr>
+				<td>Id</td>
+				<td>Nombre</td>
+				<td>Apellido</td>
+				<td>Edad</td>
+				<td>Sexo</td>
+				<td>Salario</td>
+			</tr>
+		<thead />	
+		<tbody>
+			<tr th:each="empleado : ${empleados}">
+		        <td th:text="${empleado.nombre}"></td>
+		        <td th:text="${empleado.primerApellido}"></td>
+		        <td th:text="${empleado.segundoApellido}"></td>
+		        <td th:text="${empleado.genero}"></td>
+		        <td th:text="${empleado.salario}"></td>
+		        <td th:text="${empleado.fechaAlta}"></td>
+		    </tr>
+		</tbody>
+	</table>
+</body>
+</html>
